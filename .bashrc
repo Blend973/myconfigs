@@ -89,16 +89,16 @@ alias gp='git push'
 # alias tb='nc termbin.com 9999'
 # alias cleanup='sudo pacman -Rcsn $(pacman -Qtdq)'
 alias clean='sudo paccache -rk0'
-# alias jctl="journalctl -p 3 -xb"
+alias jctl="journalctl -p 3 -xb"
 alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
 
 # Search functions
 pe() {
-  sudo plocate -br "^$1$" "${@:2}"
+  sudo plocate -bri "^$1$" "${@:2}"
 }
 
 pa() {
-  sudo plocate -b "$1" "${@:2}"
+  sudo plocate -bi "$1" "${@:2}"
 }
 
 plrm() {
@@ -110,7 +110,59 @@ plrm() {
   shift
 
   local matches
-  mapfile -t matches < <(sudo plocate -br "^${needle}$" "$@")
+  mapfile -t matches < <(sudo plocate -bri "^${needle}$" "$@")
+
+  if ((${#matches[@]} == 0)); then
+    echo "No matches found for: $needle"
+    return 1
+  fi
+
+  printf 'Matches:\n'
+  printf '  %s\n' "${matches[@]}"
+
+  local answer
+  read -r -p "Run sudo rm -rf on these results? [y/N] " answer
+  [[ $answer == [yY] || $answer == [yY][eE][sS] ]] || return 0
+
+  printf '%s\0' "${matches[@]}" | xargs -0 sudo rm -rf --
+}
+
+flrm() {
+  if [[ -z ${1:-} ]]; then
+    echo "Usage: flrm <filename> [fd-opts...]" >&2
+    return 1
+  fi
+  local needle=$1
+  shift
+
+  local matches
+  mapfile -t matches < <(sudo fd -u "^${needle}$" "$@")
+
+  if ((${#matches[@]} == 0)); then
+    echo "No matches found for: $needle"
+    return 1
+  fi
+
+  printf 'Matches:\n'
+  printf '  %s\n' "${matches[@]}"
+
+  local answer
+  read -r -p "Run sudo rm -rf on these results? [y/N] " answer
+  [[ $answer == [yY] || $answer == [yY][eE][sS] ]] || return 0
+
+  sudo fd -u "^${needle}$" "$@" -X sudo rm -rf {}
+}
+
+palrm() {
+  if [[ -z ${1:-} ]]; then
+    echo "Usage: plrm <filename> [plocate-opts...]" >&2
+    return 1
+  fi
+  local needle=$1
+  shift
+
+  local matches
+  mapfile -t matches < <(sudo plocate -bi "${needle}" "$@")
 
   if ((${#matches[@]} == 0)); then
     echo "No matches found for: $needle"
@@ -194,6 +246,6 @@ __git_prompt() {
 # Cyan (5FD7FF) -> 95,215,255
 
 PS1='\[\e[38;2;255;140;0m\]\u\[\e[38;2;200;162;255m\]@\[\e[38;2;0;206;209m\]\h\[\e[0m\] \[\e[38;2;255;182;193m\] \[\e[38;2;95;255;95m\]\w\[\e[0m\]$(__git_prompt)\n\[\e[38;2;95;215;255m\]❯\[\e[0m\] '
-export FZF_DEFAULT_OPTS="--exact --no-sort --height=11 --style=minimal --reverse"
+export FZF_DEFAULT_OPTS="--exact --no-sort --height=11 --style=minimal --reverse --cycle"
 eval "$(fzf --bash)"
 # eval "$(atuin init bash --disable-up-arrow)"

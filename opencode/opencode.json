@@ -1,49 +1,52 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "default_agent": "ask",
-  "agent": {
+  "default_agent": "research",
+  "agents": {
     "debug": {
       "mode": "primary",
       "description": "Primary debugging agent for root-cause analysis, validated hypotheses, best practices, and safe implementation.",
-      "temperature": 0.1,
       "steps": 10,
-      "prompt": "{file:./prompts/debug-primary.md}",
-      "permission": {
-        "read": "allow",
-        "edit": "allow",
-        "glob": "allow",
-        "grep": "allow",
-        "list": "allow",
-        "bash": "ask",
-        "task": "allow",
-        "webfetch": "allow",
-        "websearch": "allow",
-        "codesearch": "allow",
-        "external_directory": "ask",
-        "doom_loop": "ask"
-      }
+      "system": "{file:./prompts/debug-primary.md}",
+      "request": {
+        "body": {
+          "temperature": 0.1
+        }
+      },
+      "permissions": [
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "subagent", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "external_directory", "resource": "*", "effect": "ask" }
+      ]
     }
   },
   "mcp": {
-    "exa": {
-      "type": "remote",
-      "url": "https://mcp.exa.ai/mcp",
-      "enabled": true
-    },
-    "deepwiki": {
-      "type": "remote",
-      "url": "https://mcp.deepwiki.com/mcp",
-      "enabled": true
-    },
-    "rivalsearch": {
-      "type": "remote",
-      "url": "https://RivalSearchMCP.fastmcp.app/mcp",
-      "enabled": true
-    },
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "enabled": true
+    "servers": {
+      "exa": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp"
+      },
+      "deepwiki": {
+        "type": "remote",
+        "url": "https://mcp.deepwiki.com/mcp"
+      },
+      "rivalsearch": {
+        "type": "remote",
+        "url": "https://RivalSearchMCP.fastmcp.app/mcp"
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "tinyfish": {
+        "type": "remote",
+        "url": "https://agent.tinyfish.ai/mcp"
+      }
     }
   }
 }

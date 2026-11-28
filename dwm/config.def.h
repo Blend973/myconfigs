@@ -1,13 +1,5 @@
-/* See LICENSE file for copyright and license details.
- * Copyright (C) 2020-2024 Aditya Shakya <adi1090x@gmail.com>
- *
- * DWM Configuration for Archcraft
- * Patched By : siduck76 <https://github.com/siduck76>
- *
- * */
-
 /* ******************** Configurations ******************** */
-static const unsigned int borderpx = 2; /* border pixel of windows */
+static const unsigned int borderpx = 0; /* border pixel of windows */
 static const unsigned int default_border =
     0; // to switch back to default border after dynamic border resizing via
        // keybinds
@@ -47,8 +39,8 @@ static const int scalepreview = 4;
 static int tag_preview = 1; /* 1 means enable, 0 is off */
 
 /* ******************** Fonts ******************** */
-static const char *fonts[] = {"JetBrainsMono Nerd Font:size=14"};
-static const char dmenufont[] = "monospace:size=10";
+static const char *fonts[] = {"DaddyTimeMono Nerd Font:size=16"};
+static const char dmenufont[] = "SpaceMono Nerd Font:size=10";
 static const int colorfultag =
     1; /* 0 means use SchemeSel for selected non vacant tag */
 
@@ -76,7 +68,7 @@ static const char *colors[][3] = {
 };
 
 /* ******************** Tags/Workspaces ******************** */
-static char *tags[] = {" ", " ", " ", " ",
+static char *tags[] = {" ", " ", " ", " ",
                        " ", " ", " ", " "};
 
 static const int tagschemes[] = {SchemeTag1, SchemeTag2, SchemeTag3,
@@ -98,11 +90,10 @@ static const Rule rules[] = {
      *	WM_CLASS(STRING) = instance, class
      *	WM_NAME(STRING) = title
      */
-    /* class      			instance    title       tags mask
-       iscentered   isfloating   monitor */
-    {"Gimp", NULL, NULL, 0, 0, 1, -1},
-    {"Inkscape", NULL, NULL, 0, 0, 1, -1},
-    {"Firefox", NULL, NULL, 1 << 8, 0, 0, -1},
+    /* class  instance   title  tags mask  iscentered  isfloating   monitor */
+    {"Gimp", NULL, NULL, 0, 0, 0, -1},
+    {"Inkscape", NULL, NULL, 0, 0, 0, -1},
+    {"Firefox", NULL, NULL, 0, 0, 0, -1},
     {"Viewnior", NULL, NULL, 0, 1, 1, -1},
     {"MPlayer", NULL, NULL, 0, 1, 1, -1},
     {"Pcmanfm", NULL, NULL, 0, 1, 1, -1},
@@ -120,7 +111,7 @@ static const Rule rules[] = {
 
 /* ******************** Layout(s) ******************** */
 static const float mfact = 0.50; /* factor of master area size [0.05..0.95] */
-static const int nmaster = 1;    /* number of clients in master area */
+static const int nmaster = 2;    /* number of clients in master area */
 static const int resizehints =
     0; /* 1 means respect size hints in tiled resizals */
 static const int lockfullscreen =
@@ -132,9 +123,8 @@ static const int lockfullscreen =
 
 static const Layout layouts[] = {
     /* symbol     arrange function */
-    {":::", gaplessgrid},
-    {"[]=", tile}, /* first entry is default */
     {"M[]", monocle},
+    {"[]=", tile}, /* first entry is default */
     {"@[]", spiral},
     {"/[]", dwindle},
     {"H[]", deck},
@@ -143,6 +133,7 @@ static const Layout layouts[] = {
     {"HHH", grid},
     {"###", nrowgrid},
     {"---", horizgrid},
+    {":::", gaplessgrid},
     {"|M|", centeredmaster},
     {">M>", centeredfloatingmaster},
     {"|+|", tatami},
@@ -187,7 +178,7 @@ static const char *editcmd[] = {"/usr/share/archcraft/dwm/scripts/dwm_apps",
                                 "--editor", NULL};
 static const char *webcmd[] = {"/usr/share/archcraft/dwm/scripts/dwm_apps",
                                "--web", NULL};
-static const char *bpriv[] = {"helium-browser", "--incognito", NULL};
+static const char *bpriv[] = {"brave", "--incognito", NULL};
 
 /* Rofi Menus */
 static const char *rofi_cmd[] = {
@@ -288,7 +279,7 @@ static Key keys[] = {
     {ALTKEY, XK_F2, spawn, {.v = rofi_runcmd}},
     {MODKEY, XK_m, spawn, {.v = rofi_mpdcmd}},
     {MODKEY, XK_n, spawn, {.v = rofi_nmcmd}},
-    {MODKEY, XK_b, spawn, {.v = rofi_bluecmd}},
+    {MODKEY | ShiftMask, XK_b, spawn, {.v = rofi_bluecmd}},
     {MODKEY, XK_r, spawn, {.v = rofi_rootcmd}},
     {MODKEY, XK_x, spawn, {.v = rofi_powercmd}},
     {MODKEY, XK_s, spawn, {.v = rofi_shotcmd}},
@@ -298,7 +289,7 @@ static Key keys[] = {
     {MODKEY, XK_p, spawn, {.v = cpickcmd}},
     {ALTKEY | ControlMask, XK_l, spawn, {.v = lockcmd}},
     {ALTKEY | ControlMask, XK_m, spawn, {.v = musicmd}},
-    { MODKEY, XK_c, spawn, {.v = clipcmd} },
+    {MODKEY, XK_c, spawn, {.v = clipcmd}},
 
     // Tags -----------
     TAGKEYS(XK_1, 0) TAGKEYS(XK_2, 1) TAGKEYS(XK_3, 2) TAGKEYS(XK_4, 3)

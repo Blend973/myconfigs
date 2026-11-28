@@ -41,7 +41,7 @@ trap load_colors SIGUSR1
 
 while true; do
   # Time (Builtin)
-  printf -v time_str "%(%a, %I:%M %p)T" -1
+  printf -v time_str "%(%a, %d %b %Y, %I:%M %p)T" -1
 
   # Brightness (Zero-fork - sysfs)
   if [[ -f /sys/class/backlight/intel_backlight/brightness ]]; then
