@@ -1,0 +1,71 @@
+copy-on-select = false
+confirm-before-quit = false
+hide-mouse-cursor-when-typing = false
+enable-scroll-bar = false
+
+[colors]
+background = '#000000'
+cursor = '#ffffff'
+
+[title]
+content = ""
+placeholder = ""
+
+[fonts]
+size = 19
+family = "DaddyTimeMono Nerd Font"
+
+[fonts.regular]
+family = "DaddyTimeMono Nerd Font"
+style = "default"
+
+[fonts.bold]
+family = "DaddyTimeMono Nerd Font"
+style = "false"
+
+[fonts.italic]
+family = "DaddyTimeMono Nerd Font"
+style = "default"
+
+[fonts.bold-italic]
+family = "DaddyTimeMono Nerd Font"
+style = "default"
+
+[cursor]
+shape = "beam"
+blinking = false
+
+[scroll]
+multiplier = 3.0
+divider = 1.0
+
+[navigation]
+mode = "Plain"
+
+[bell]
+audio = false
+visual = false
+tab-indicator = false
+
+[bindings]
+keys = [
+    { key = "c", with = "alt", action = "Copy" },
+    { key = "home", with = "shift", action = "ScrollToTop"},
+    { key = "end", with = "shift", action = "ScrollToBottom"},
+    { key = "v", with = "alt", action = "Paste" },
+    { key = "insert", with = "shift", action = "PasteSelection" },
+    { key = ",", with = "control", action = "OpenConfigEditor" },
+    { key = "f", with = "control", action = "SearchForward" },
+    { key = "backspace", with = "control | shift", action = "SearchClear" },
+    { key = "k", with = "alt | shift", action = "IncreaseFontSize" },
+    { key = "j", with = "alt | shift", action = "DecreaseFontSize" },
+    { key = "home", with = "alt | shift", action = "ResetFontSize" },
+    { key = "k", with = "alt", action = "Scroll(1)" },
+    { key = "j", with = "alt", action = "Scroll(-1)" },
+    { key = "h", with = "alt", action = "Scroll(10)" },
+    { key = "l", with = "alt", action = "Scroll(-10)" },
+]
+
+[editor]
+program = "nvim"
+args = []
