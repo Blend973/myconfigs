@@ -56,7 +56,9 @@ keys = [
     { key = "insert", with = "shift", action = "PasteSelection" },
     { key = ",", with = "control", action = "OpenConfigEditor" },
     { key = "f", with = "control", action = "SearchForward" },
-    { key = "backspace", with = "control | shift", action = "SearchClear" },
+    { key = "backspace", with = "control | shift", esc = "\u0015" },
+    { key = "backspace", with = "control | alt", action = "SearchClear" },  # SearchClear moved here (Ctrl+Alt+Backspace)
+    { key = "delete", with = "control | shift", esc = "\u000b" },
     { key = "k", with = "alt | shift", action = "IncreaseFontSize" },
     { key = "j", with = "alt | shift", action = "DecreaseFontSize" },
     { key = "home", with = "alt | shift", action = "ResetFontSize" },
@@ -64,6 +66,7 @@ keys = [
     { key = "j", with = "alt", action = "Scroll(-1)" },
     { key = "h", with = "alt", action = "Scroll(10)" },
     { key = "l", with = "alt", action = "Scroll(-10)" },
+    { key = "backspace", with = "shift", esc = "\u001b\u007f" },
 ]
 
 [editor]
